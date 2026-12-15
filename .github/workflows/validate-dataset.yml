@@ -20,4 +20,4 @@ jobs:
       - name: Install pytest
         run: pip install pytest
       - name: Validate JSONL datasets
-        run: pytest -v tests/
+        run: python -m pytest -v tests/
