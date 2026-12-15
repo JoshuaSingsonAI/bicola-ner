@@ -6,8 +6,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def _read_lines(path: Path):
     raw = path.read_bytes()
-    encoding = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
-    return raw.decode(encoding).splitlines()
+    assert not raw.startswith((b"\xff\xfe", b"\xfe\xff", b"\xef\xbb\xbf")), (
+        f"{path.name} must be UTF-8 without BOM"
+    )
+    return raw.decode("utf-8").splitlines()
 
 
 def test_jsonl_files_are_valid_json():
